@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frogo URL Ads for Unity — Documentation (com.frogobox.urlads)</title>
+  <meta name="description" content="Complete usage documentation for Frogo URL Ads for Unity (com.frogobox.urlads): zero-tracking, security-hardened URL-based interstitial ads SDK with Android native bridge, affiliate cards, CSV parser, and cross-platform uGUI fallback.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = savedTheme === "light" || savedTheme === "dark" ? savedTheme : "light dark";
+    } catch (_) {
+      /* Ignore storage access errors in restricted browsing contexts */
+    }
+  </script>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Navigation Bar -->
+  <header class="site-header">
+    <div class="header-left">
+      <button id="drawer-open" class="icon-btn menu-btn" type="button" aria-label="Open documentation menu" aria-expanded="false" aria-controls="drawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a class="brand" href="#overview">
+        <span class="brand-mark" aria-hidden="true">FU</span>
+        <span>Frogo URL Ads <span style="font-weight:400;color:var(--text-muted)">Unity</span></span>
+      </a>
+      <span class="version-pill">v1.0.0</span>
+    </div>
+
+    <div class="header-right">
+      <button id="theme-toggle" class="icon-btn theme-toggle" type="button" aria-label="Toggle color theme">
+        <span class="icon-moon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="sr-only">Switch to dark theme</span>
+        </span>
+        <span class="icon-sun" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <span class="sr-only">Switch to light theme</span>
+        </span>
+      </button>
+      <a class="icon-btn" href="https://github.com/amirisback/frogo-url-ads-unity" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+        </svg>
+        <span class="header-github-label">GitHub</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer (<dialog> + Scroll Snap Swipe) -->
+  <dialog class="Drawer" id="drawer" aria-label="Documentation navigation drawer">
+    <div class="Drawer-scroller">
+      <nav class="Drawer-sheet" aria-label="Mobile documentation navigation">
+        <div class="drawer-header">
+          <span class="brand">
+            <span class="brand-mark" aria-hidden="true">FU</span>
+            <span>Documentation</span>
+          </span>
+          <button id="drawer-close" class="icon-btn" type="button" aria-label="Close navigation menu" autofocus>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div id="mobile-nav-mount"></div>
+      </nav>
+    </div>
+  </dialog>
+
+  <div class="layout">
+    <!-- Persistent Desktop Sidebar -->
+    <aside class="sidebar" aria-label="Documentation sidebar">
+      <div class="sidebar-search">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <label for="docs-search" class="sr-only">Filter documentation sections</label>
+          <input id="docs-search" class="search-input" type="search" placeholder="Search docs..." autocomplete="off">
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+      </div>
+
+      <nav id="desktop-toc" class="toc-nav" aria-label="On this page">
+        <div class="nav-group">
+          <p class="nav-group-title">Getting Started</p>
+          <ul>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#architecture">Architecture &amp; Modes</a></li>
+            <li><a href="#installation">Installation</a></li>
+            <li><a href="#quick-start">Quick Start</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <p class="nav-group-title">Configuration &amp; Data</p>
+          <ul>
+            <li><a href="#configuration">UrlAdsConfig &amp; Builder</a></li>
+            <li><a href="#models">Ad Sources &amp; Models</a></li>
+            <li><a href="#platforms">Supported Platforms</a></li>
+            <li><a href="#csv-import">Affiliate CSV Import</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <p class="nav-group-title">Runtime &amp; Security</p>
+          <ul>
+            <li><a href="#lifecycle">Lifecycle &amp; API Reference</a></li>
+            <li><a href="#security">Security &amp; Privacy</a></li>
+            <li><a href="#errors">Error Codes</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <p class="nav-group-title">Resources</p>
+          <ul>
+            <li><a href="#samples-tests">Samples &amp; Unit Tests</a></li>
+            <li><a href="#module-mapping">Android → Unity Mapping</a></li>
+            <li><a href="#faq">Troubleshooting &amp; FAQ</a></li>
+          </ul>
+        </div>
+      </nav>
+      <p id="search-empty" class="search-empty">No sections match your query.</p>
+    </aside>
+
+    <!-- Main Documentation Content -->
+    <main id="main-content" class="content">
+      <div class="content-inner">
+
+        <!-- 1. Overview -->
+        <section id="overview" tabindex="-1">
+          <div class="hero">
+            <span class="hero-eyebrow">com.frogobox.urlads · Apache-2.0 · Unity 2021.3+</span>
+            <h1>Frogo URL Ads for Unity</h1>
+            <p>
+              Zero-tracking, security-hardened URL-based Interstitial Ads SDK for Unity, rewritten from
+              <a href="https://github.com/amirisback/frogo-url-ads-android" target="_blank" rel="noopener noreferrer">frogo-url-ads-android</a>
+              (<code>v1.0.0</code>, commit <code>101f4d8</code>). Display direct images, hardened web pages, TikTok embeds,
+              and native affiliate product cards without third-party trackers or advertising IDs.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#quick-start">Quick Start Guide</a>
+              <a class="btn btn-secondary" href="#configuration">Config Generator</a>
+              <a class="btn btn-secondary" href="https://github.com/amirisback/frogo-url-ads-unity" target="_blank" rel="noopener noreferrer">View Repository</a>
+            </div>
+
+            <div class="stat-strip">
+              <div class="stat-item">
+                <span class="stat-value">12</span>
+                <span class="stat-label">Affiliate &amp; social platforms</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value">15</span>
+                <span class="stat-label">Native card variants (Android AAR)</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value">0–5s</span>
+                <span class="stat-label">Better Ads clamped close delay</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value">0</span>
+                <span class="stat-label">Tracking SDKs or ad IDs</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-grid">
+            <div class="card">
+              <h4>Dual-Mode Rendering</h4>
+              <p>Invokes the native Android SDK over JNI when bundled, and automatically falls back to a pure-Unity uGUI overlay on Editor, Standalone, iOS, and WebGL.</p>
+            </div>
+            <div class="card">
+              <h4>HTTPS-First Security</h4>
+              <p>Strict <code>UrlSanitizer</code> blocks non-HTTPS (default), control chars, userinfo, unsafe schemes, APKs/archives, and validates every redirect hop.</p>
+            </div>
+            <div class="card">
+              <h4>RFC-4180 CSV Import</h4>
+              <p>Parse Shopee and TikTok Shop affiliate CSV exports directly in C#. Commission columns are intentionally ignored.</p>
+            </div>
+            <div class="card">
+              <h4>Engine-Free Core</h4>
+              <p><code>Model</code>, <code>Security</code>, <code>Engine</code>, and <code>Api</code> have zero <code>UnityEngine</code> dependency for fast EditMode and .NET testing.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Architecture & Modes -->
+        <section id="architecture" tabindex="-1">
+          <h2>Architecture &amp; Runtime Modes</h2>
+          <p>
+            The package keeps business logic completely separate from Unity presentation layers.
+            At startup, <code>UrlAdsRuntime.Initialize(...)</code> chooses the best available
+            <code>IPlatformInterstitialBridge</code> automatically.
+          </p>
+
+          <div class="steps" role="list" aria-label="Ad load and show flow">
+            <div class="step-card" role="listitem">
+              <div class="step-num">1</div>
+              <h4>Initialize &amp; Sanitize</h4>
+              <p><code>UrlAdsSdk.Initialize</code> validates every source URL, strips invalid click/media URLs, and builds an immutable pool snapshot.</p>
+            </div>
+            <div class="step-card" role="listitem">
+              <div class="step-num">2</div>
+              <h4>Rotate &amp; Probe</h4>
+              <p><code>FallbackLoadCoordinator</code> selects candidates via <code>Sequential</code>, <code>Random</code>, or <code>Weighted</code> rotation and verifies reachability with retries.</p>
+            </div>
+            <div class="step-card" role="listitem">
+              <div class="step-num">3</div>
+              <h4>Prefetch Metadata</h4>
+              <p>Affiliate cards trigger best-effort <code>OpenGraphMetadataFetcher</code> (skipping YouTube, Tokopedia, and TikTok pages).</p>
+            </div>
+            <div class="step-card" role="listitem">
+              <div class="step-num">4</div>
+              <h4>Present &amp; Enforce</h4>
+              <p>Native Android Activity or uGUI overlay renders the ad, enforces 0–5s countdown lock, validates CTA clicks, and updates session caps.</p>
+            </div>
+          </div>
+
+          <div tabindex="0" role="region" aria-labelledby="modes-table-caption" class="table-wrapper">
+            <table>
+              <caption id="modes-table-caption">Comparison between Native Android Bridge and Pure-Unity Fallback</caption>
+              <thead>
+                <tr>
+                  <th>Capability</th>
+                  <th>Android + Native AAR (<code>AndroidUrlAdsBridge</code>)</th>
+                  <th>Unity Fallback (<code>UnityFallbackInterstitialBridge</code>)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>Where it runs</th>
+                  <td data-label="Android + AAR">Android device builds with <code>frogo-url-ads-android</code> AAR installed and <code>useNativeAndroidBridge: true</code></td>
+                  <td data-label="Unity Fallback">Unity Editor, Standalone, iOS, WebGL, or Android without the native AAR</td>
+                </tr>
+                <tr>
+                  <th>Hardened WebView</th>
+                  <td data-label="Android + AAR">Yes — Safe Browsing, zero <code>@JavascriptInterface</code>, strict SSL cancel, download blocking</td>
+                  <td data-label="Unity Fallback">No WebView; CTA opens validated URL via <code>Application.OpenURL</code></td>
+                </tr>
+                <tr>
+                  <th>Affiliate card layouts</th>
+                  <td data-label="Android + AAR">15 native &amp; playable variants (5 Shopee, 5 Play Store, 5 Social)</td>
+                  <td data-label="Unity Fallback">Single platform-themed uGUI card overlay with exact palette tokens</td>
+                </tr>
+                <tr>
+                  <th>TikTok video playback</th>
+                  <td data-label="Android + AAR">Official TikTok Embed Player (<code>tiktok.com/player/v1/{id}</code>)</td>
+                  <td data-label="Unity Fallback">Platform card with external link CTA</td>
+                </tr>
+                <tr>
+                  <th>Tapjacking guard</th>
+                  <td data-label="Android + AAR"><code>filterTouchesWhenObscured = true</code></td>
+                  <td data-label="Unity Fallback">N/A (uGUI Canvas)</td>
+                </tr>
+                <tr>
+                  <th>Image loading</th>
+                  <td data-label="Android + AAR">Dark <code>#0B0D12</code> HTML5 aspect-fit wrapper</td>
+                  <td data-label="Unity Fallback"><code>SafeImageLoader</code> (max 2 MB, 8s timeout, max 3 redirects)</td>
+                </tr>
+                <tr>
+                  <th>Core engine parity</th>
+                  <td data-label="Android + AAR">Delegated to native <code>com.frogobox.urlads</code> SDK via JNI</td>
+                  <td data-label="Unity Fallback">Pure C# engine (sanitizer, rotation, caps, CSV, countdown)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Assembly Definitions</h3>
+          <ul>
+            <li><code>Frogobox.UrlAds.Runtime</code> — Core SDK, bridges, and fallback uGUI overlay (<code>rootNamespace: Frogobox.UrlAds</code>).</li>
+            <li><code>Frogobox.UrlAds.Editor</code> — Editor-only assembly containing EDM4U XML dependency specs.</li>
+            <li><code>Frogobox.UrlAds.Tests</code> — EditMode NUnit tests gated by <code>UNITY_INCLUDE_TESTS</code>.</li>
+          </ul>
+        </section>
+
+        <!-- 3. Installation -->
+        <section id="installation" tabindex="-1">
+          <h2>Installation</h2>
+          <p>Requires <strong>Unity 2021.3.0f1</strong> or newer.</p>
+
+          <h3>Option 1: Unity Package Manager (Git URL)</h3>
+          <ol>
+            <li>Open <strong>Window → Package Manager</strong>.</li>
+            <li>Click <strong>+ → Add package from git URL…</strong></li>
+            <li>Paste the repository URL below and click <strong>Add</strong>:</li>
+          </ol>
+          <div class="code-block">
+            <div class="code-header">
+              <span>text · UPM Git URL</span>
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+            </div>
+            <pre><code>https://github.com/amirisback/frogo-url-ads-unity.git</code></pre>
+          </div>
+
+          <h3>Option 2: <code>Packages/manifest.json</code></h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span>json · Packages/manifest.json</span>
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+            </div>
+            <pre><code>{
+  "dependencies": {
+    "com.frogobox.urlads": "https://github.com/amirisback/frogo-url-ads-unity.git"
+  }
+}</code></pre>
+          </div>
+
+          <h3>Optional: Android Native Parity (Recommended for Android)</h3>
+          <p>
+            To unlock the hardened Android WebView, 15 native playable affiliate cards, and official TikTok Embed Player,
+            bundle the upstream Android library:
+          </p>
+          <ol>
+            <li>Install <a href="https://github.com/googlesamples/unity-jar-resolver" target="_blank" rel="noopener noreferrer">External Dependency Manager for Unity (EDM4U)</a>.</li>
+            <li>EDM4U automatically reads <code>Editor/FrogoUrlAdsDependencies.xml</code> and resolves these artifacts:</li>
+          </ol>
+          <div class="code-block">
+            <div class="code-header">
+              <span>xml · Editor/FrogoUrlAdsDependencies.xml</span>
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+            </div>
+            <pre><code>&lt;dependencies&gt;
+  &lt;androidPackages&gt;
+    &lt;repositories&gt;
+      &lt;repository&gt;https://jitpack.io&lt;/repository&gt;
+    &lt;/repositories&gt;
+    &lt;androidPackage spec="com.github.amirisback:frogo-url-ads-android:1.0.0" /&gt;
+    &lt;androidPackage spec="androidx.core:core-ktx:1.20.0" /&gt;
+    &lt;androidPackage spec="androidx.activity:activity:1.13.1" /&gt;
+    &lt;androidPackage spec="androidx.webkit:webkit:1.18.0" /&gt;
+  &lt;/androidPackages&gt;
+&lt;/dependencies&gt;</code></pre>
+          </div>
+
+          <div class="callout warn">
+            <strong>JitPack &amp; ProGuard Note</strong>
+            Upstream <code>frogo-url-ads-android:1.0.0</code> requires a published GitHub release/tag for JitPack resolution.
+            Alternatively, drop the compiled <code>.aar</code> directly into <code>Assets/Plugins/Android/</code>.
+            When R8/ProGuard minification is enabled, keep the rules from <code>Plugins/Android/proguard-urlads.txt</code>.
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span>proguard · Plugins/Android/proguard-urlads.txt</span>
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+            </div>
+            <pre><code>-keep class com.frogobox.urlads.api.** { *; }
+-keep class com.frogobox.urlads.model.** { *; }
+-keep class com.frogobox.urlads.internal.ui.UrlInterstitialActivity { *; }
+-keepattributes Signature, *Annotation*</code></pre>
+          </div>
+        </section>
+
+        <!-- 4. Quick Start -->
+        <section id="quick-start" tabindex="-1">
+          <h2>Quick Start</h2>
+          <p>
+            Call <code>UrlAdsSdk.Initialize(...)</code> once during app startup, then create a <code>UrlInterstitialAd</code>
+            instance and run the AdMob-like <code>Load() → IsReady → Show() → Destroy()</code> cycle.
+            All callbacks are automatically marshaled onto the Unity Main Thread.
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span>csharp · AdManager.cs</span>
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+            </div>
+            <pre><code>using Frogobox.UrlAds.Api;
+using Frogobox.UrlAds.Model;
+using UnityEngine;
+
+public class AdManager : MonoBehaviour
+{
+    private UrlInterstitialAd _interstitial;
+
+    private void Start()
+    {
+        UrlAdsSdk.Initialize(builder =>
+        {
+            builder
+                .AdSources(new[]
+                {
+                    new UrlAdItem(
+                        url: "https://www.tokopedia.com/tokosaya/kaos-polos",
+                        title: "Kaos Polos Tokopedia",
+                        affiliate: new AffiliateMetadata(
+                            platform: AffiliatePlatform.Tokopedia,
+                            price: "Rp79.000",
+                            soldCount: "2RB+",
+                            shopName: "Toko Saya")),
+                    new UrlAdItem(
+                        url: "https://cdn.example.com/creative.webp",
+                        title: "Partner Deal",
+                        ctaText: "Learn More",
+                        clickUrl: "https://promo.example.com/deal",
+                        contentType: AdContentType.Image)
+                })
+                .RotationStrategy(RotationStrategy.Weighted)
+                .ClickBehavior(ClickBehavior.ExternalBrowser)
+                .DefaultCloseDelaySeconds(3)   // Clamped to 0..5s
+                .LoadTimeoutMillis(10000L)     // Clamped to 3000..30000ms
+                .MaxFallbackAttempts(2)        // Clamped to 0..5
+                .CooldownSeconds(60)
+                .MaxImpressionsPerSession(5)
+                .AllowHttp(false)
+                .AllowedDomains(AffiliatePlatformInfo.AllDomains)
+                .EnableDebugLogging(Debug.isDebugBuild);
+        });
+
+        _interstitial = new UrlInterstitialAd();
+        _interstitial.Load(new MyAdListener(_interstitial));
+    }
+
+    private void OnDestroy()
+    {
+        if (_interstitial != null)
+        {
+            _interstitial.Destroy();
+            _interstitial = null;
+        }
+    }
+}
+
+sealed class MyAdListener : SimpleUrlInterstitialListener
+{
+    private readonly UrlInterstitialAd _ad;
+
+    public MyAdListener(UrlInterstitialAd ad)
+    {
+        _ad = ad;
+    }
+
+    public override void OnAdLoaded(UrlAdItem adItem)
+    {
+        if (_ad.IsReady) _ad.Show(this);
+    }
+
+    public override void OnAdShowed(UrlAdItem adItem)
+    {
+        Debug.Log($"Showing ad: {adItem.Id}");
+    }
+
+    public override void OnAdClicked(UrlAdItem adItem, string targetUrl)
+    {
+        Debug.Log($"Clicked: {targetUrl}");
+    }
+
+    public override void OnAdDismissed(UrlAdItem adItem)
+    {
+        // Resume game flow
+    }
+
+    public override void OnAdFailedToLoad(UrlAdError error)
+    {
+        Debug.LogWarning($"Failed to load: {error}");
+    }
+
+    public override void OnAdError(UrlAdItem adItem, UrlAdError error)
+    {
+        Debug.LogWarning($"Show error: {error}");
+    }
+}</code></pre>
+          </div>
+          <div class="callout">
+            <strong>Forcing the Pure-Unity Fallback</strong>
+            Pass <code>useNativeAndroidBridge: false</code> as the second argument to <code>UrlAdsSdk.Initialize(builder => ..., useNativeAndroidBridge: false)</code>
+            when testing the uGUI overlay on Android devices.
+          </div>
+        </section>
+
+        <!-- 5. Configuration -->
+        <section id="configuration" tabindex="-1">
+          <h2>Configuration (<code>UrlAdsConfig.Builder</code>)</h2>
+          <p>
+            <code>UrlAdsConfig</code> is immutable and produced via its fluent <code>Builder</code>.
+            Numeric fields are clamped automatically to enforce Better Ads compliance and predictable network timeouts.
+          </p>
+
+          <div tabindex="0" role="region" aria-labelledby="config-table-caption" class="table-wrapper">
+            <table>
+              <caption id="config-table-caption">All UrlAdsConfig.Builder methods, defaults, and constraints</caption>
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Type</th>
+                  <th>Default</th>
+                  <th>Range / Behavior</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th><code>AdSources(items)</code></th>
+                  <td data-label="Type"><code>IEnumerable&lt;UrlAdItem&gt;</code></td>
+                  <td data-label="Default">Empty</td>
+                  <td data-label="Range">Null items skipped; each copied with clamped weight (<code>&gt;= 1</code>)</td>
+                </tr>
+                <tr>
+                  <th><code>Urls(urls)</code></th>
+                  <td data-label="Type"><code>IEnumerable&lt;string&gt;</code></td>
+                  <td data-label="Default">Empty</td>
+                  <td data-label="Range">Merged with <code>AdSources</code> via <code>UrlAdItem.FromUrl(...)</code></td>
+                </tr>
+                <tr>
+                  <th><code>RotationStrategy(s)</code></th>
+                  <td data-label="Type"><code>RotationStrategy</code></td>
+                  <td data-label="Default"><code>Sequential</code></td>
+                  <td data-label="Range"><code>Sequential</code>, <code>Random</code>, or <code>Weighted</code></td>
+                </tr>
+                <tr>
+                  <th><code>DefaultCloseDelaySeconds(s)</code></th>
+                  <td data-label="Type"><code>int</code></td>
+                  <td data-label="Default"><code>3</code></td>
+                  <td data-label="Range">Clamped to <code>0..5</code> seconds</td>
+                </tr>
+                <tr>
+                  <th><code>LoadTimeoutMillis(ms)</code></th>
+                  <td data-label="Type"><code>long</code></td>
+                  <td data-label="Default"><code>10000L</code></td>
+                  <td data-label="Range">Clamped to <code>3000..30000</code> ms</td>
+                </tr>
+                <tr>
+                  <th><code>MaxFallbackAttempts(n)</code></th>
+                  <td data-label="Type"><code>int</code></td>
+                  <td data-label="Default"><code>2</code></td>
+                  <td data-label="Range">Clamped to <code>0..5</code> (max tries = <code>1 + n</code>)</td>
+                </tr>
+                <tr>
+                  <th><code>CooldownSeconds(s)</code></th>
+                  <td data-label="Type"><code>int</code></td>
+                  <td data-label="Default"><code>0</code></td>
+                  <td data-label="Range">Negative values clamped to <code>0</code></td>
+                </tr>
+                <tr>
+                  <th><code>MaxImpressionsPerSession(m)</code></th>
+                  <td data-label="Type"><code>int?</code></td>
+                  <td data-label="Default"><code>null</code></td>
+                  <td data-label="Range">Values <code>&lt;= 0</code> treated as unlimited (<code>null</code>)</td>
+                </tr>
+                <tr>
+                  <th><code>AllowHttp(allow)</code></th>
+                  <td data-label="Type"><code>bool</code></td>
+                  <td data-label="Default"><code>false</code></td>
+                  <td data-label="Range">HTTPS-only unless explicitly enabled</td>
+                </tr>
+                <tr>
+                  <th><code>ClickBehavior(b)</code></th>
+                  <td data-label="Type"><code>ClickBehavior</code></td>
+                  <td data-label="Default"><code>ExternalBrowser</code></td>
+                  <td data-label="Range"><code>ExternalBrowser</code>, <code>InAppWebView</code>, or <code>CallbackOnly</code></td>
+                </tr>
+                <tr>
+                  <th><code>AllowedDomains(d)</code></th>
+                  <td data-label="Type"><code>IEnumerable&lt;string&gt;</code></td>
+                  <td data-label="Default">Empty</td>
+                  <td data-label="Range">Empty allows all HTTPS hosts; strips leading <code>*.</code> &amp; dots</td>
+                </tr>
+                <tr>
+                  <th><code>BlockedDomains(d)</code></th>
+                  <td data-label="Type"><code>IEnumerable&lt;string&gt;</code></td>
+                  <td data-label="Default">Empty</td>
+                  <td data-label="Range">Always overrides <code>AllowedDomains</code></td>
+                </tr>
+                <tr>
+                  <th><code>EnableDebugLogging(e)</code></th>
+                  <td data-label="Type"><code>bool</code></td>
+                  <td data-label="Default"><code>false</code></td>
+                  <td data-label="Range">URL queries &amp; fragments are redacted before logging</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Interactive Config Generator</h3>
+          <p>Tune the options below to generate a ready-to-paste C# initialization snippet.</p>
+          <div class="builder-panel">
+            <div class="builder-grid">
+              <div class="field">
+                <label for="cfg-rotation">Rotation Strategy</label>
+                <select id="cfg-rotation">
+                  <option value="Sequential">Sequential</option>
+                  <option value="Random">Random</option>
+                  <option value="Weighted" selected>Weighted</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cfg-click">Click Behavior</label>
+                <select id="cfg-click">
+                  <option value="ExternalBrowser" selected>ExternalBrowser</option>
+                  <option value="InAppWebView">InAppWebView</option>
+                  <option value="CallbackOnly">CallbackOnly</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cfg-delay">Close Delay: <strong id="cfg-delay-val">3s</strong></label>
+                <input id="cfg-delay" type="range" min="0" max="5" step="1" value="3">
+              </div>
+              <div class="field">
+                <label for="cfg-timeout">Load Timeout (ms)</label>
+                <input id="cfg-timeout" type="number" min="3000" max="30000" step="1000" value="10000">
+              </div>
+              <div class="field">
+                <label for="cfg-fallback">Max Fallback Attempts: <strong id="cfg-fallback-val">2</strong></label>
+                <input id="cfg-fallback" type="range" min="0" max="5" step="1" value="2">
+              </div>
+              <div class="field">
+                <label for="cfg-cooldown">Cooldown (seconds)</label>
+                <input id="cfg-cooldown" type="number" min="0" max="3600" step="5" value="60">
+              </div>
+              <div class="field">
+                <label for="cfg-max-imp">Max Impressions / Session (0 = unlimited)</label>
+                <input id="cfg-max-imp" type="number" min="0" max="1000" step="1" value="5">
+              </div>
+              <div class="field">
+                <label for="cfg-domains">Allowed Domains Preset</label>
+                <select id="cfg-domains">
+                  <option value="AllDomains" selected>AffiliatePlatformInfo.AllDomains</option>
+                  <option value="Shopee">Shopee only</option>
+                  <option value="Tokopedia">Tokopedia + Store</option>
+                  <option value="TikTok">TikTok + TikTok Shop</option>
+                  <option value="None">No allowlist (all HTTPS)</option>
+                </select>
+              </div>
+            </div>
+            <div class="checkbox-row">
+              <label class="checkbox-label">
+                <input id="cfg-http" type="checkbox">
+                <span>AllowHttp</span>
+              </label>
+              <label class="checkbox-label">
+                <input id="cfg-debug" type="checkbox" checked>
+                <span>EnableDebugLogging(Debug.isDebugBuild)</span>
+              </label>
+              <label class="checkbox-label">
+                <input id="cfg-native" type="checkbox" checked>
+                <span>useNativeAndroidBridge</span>
+              </label>
+            </div>
+            <div class="code-block" style="margin-bottom:0">
+              <div class="code-header">
+                <span>csharp · Generated UrlAdsSdk.Initialize</span>
+                <button class="copy-btn" type="button" data-copy>Copy</button>
+              </div>
+              <pre><code id="cfg-output"></code></pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Models -->
+        <section id="models" tabindex="-1">
+          <h2>Ad Sources &amp; Models</h2>
+          <p>
+            Every ad in the pool is represented by <code>UrlAdItem</code>, optionally enriched with
+            <code>AffiliateMetadata</code>. Both provide constructor parameters with defaults and a fluent <code>Builder</code>.
+          </p>
+
+          <h3><code>UrlAdItem</code> Fields</h3>
+          <div tabindex="0" role="region" aria-labelledby="item-table-caption" class="table-wrapper">
+            <table>
+              <caption id="item-table-caption">UrlAdItem constructor parameters and properties</caption>
+              <thead>
+                <tr>
+                  <th>Property</th>
+                  <th>Type</th>
+                  <th>Default</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th><code>Url</code></th>
+                  <td data-label="Type"><code>string</code></td>
+                  <td data-label="Default"><em>required</em></td>
+                  <td data-label="Notes">Target web page, direct image, or affiliate/social URL</td>
+                </tr>
+                <tr>
+                  <th><code>Id</code></th>
+                  <td data-label="Type"><code>string</code></td>
+                  <td data-label="Default">auto</td>
+                  <td data-label="Notes">Deterministic Java-compatible hash (<code>ad_&lt;hex&gt;</code>) when blank</td>
+                </tr>
+                <tr>
+                  <th><code>Title</code></th>
+                  <td data-label="Type"><code>string</code></td>
+                  <td data-label="Default"><code>null</code></td>
+                  <td data-label="Notes">Displayed on affiliate card or fallback overlay</td>
+                </tr>
+                <tr>
+                  <th><code>CtaText</code></th>
+                  <td data-label="Type"><code>string</code></td>
+                  <td data-label="Default"><code>null</code></td>
+                  <td data-label="Notes">Overrides platform default CTA text</td>
+                </tr>
+                <tr>
+                  <th><code>ClickUrl</code></th>
+                  <td data-label="Type"><code>string</code></td>
+                  <td data-label="Default"><code>null</code></td>
+                  <td data-label="Notes">Overrides destination opened on click (still sanitized)</td>
+                </tr>
+                <tr>
+                  <th><code>DurationSeconds</code></th>
+                  <td data-label="Type"><code>int?</code></td>
+                  <td data-label="Default"><code>null</code></td>
+                  <td data-label="Notes">Per-item close delay override, clamped to <code>0..5s</code></td>
+                </tr>
+                <tr>
+                  <th><code>Weight</code></th>
+                  <td data-label="Type"><code>int</code></td>
+                  <td data-label="Default"><code>1</code></td>
+                  <td data-label="Notes">Used by <code>RotationStrategy.Weighted</code>; clamped to <code>&gt;= 1</code></td>
+                </tr>
+                <tr>
+                  <th><code>ContentType</code></th>
+                  <td data-label="Type"><code>AdContentType</code></td>
+                  <td data-label="Default"><code>Auto</code></td>
+                  <td data-label="Notes"><code>Auto</code>, <code>WebPage</code>, <code>Image</code>, <code>AffiliateCard</code>, <code>Video</code></td>
+                </tr>
+                <tr>
+                  <th><code>ClickBehavior</code></th>
+                  <td data-label="Type"><code>ClickBehavior?</code></td>
+                  <td data-label="Default"><code>null</code></td>
+                  <td data-label="Notes">Per-item override of global <code>ClickBehavior</code></td>
+                </tr>
+                <tr>
+                  <th><code>Affiliate</code></th>
+                  <td data-label="Type"><code>AffiliateMetadata</code></td>
+                  <td data-label="Default"><code>null</code></td>
+                  <td data-label="Notes">Platform, price, sold count, shop name, media &amp; gallery URLs</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Enums</h3>
+          <div class="card-grid">
+            <div class="card">
+              <h4><code>AdContentType</code></h4>
+              <div class="pill-list">
+                <span class="pill accent">Auto</span>
+                <span class="pill">WebPage</span>
+                <span class="pill">Image</span>
+                <span class="pill">AffiliateCard</span>
+                <span class="pill">Video</span>
+              </div>
+              <p><code>Video</code> is reserved for future native playback and falls back to WebView in <code>v1.0.0</code>.</p>
+            </div>
+            <div class="card">
+              <h4><code>ClickBehavior</code></h4>
+              <div class="pill-list">
+                <span class="pill accent">ExternalBrowser</span>
+                <span class="pill">InAppWebView</span>
+                <span class="pill">CallbackOnly</span>
+              </div>
+              <p>Controls what happens when a user taps a link or CTA button after URL validation passes.</p>
+            </div>
+            <div class="card">
+              <h4><code>RotationStrategy</code></h4>
+              <div class="pill-list">
+                <span class="pill accent">Sequential</span>
+                <span class="pill">Random</span>
+                <span class="pill">Weighted</span>
+              </div>
+              <p><code>Random</code> avoids consecutive repeats whenever pool size &gt; 1.</p>
+            </div>
+          </div>
+
+          <h3>Parsing Shared Text (<code>UrlAdItem.FromSharedText</code>)</h3>
+          <p>
+            Directly consume text copied from a marketplace or social app's Share button. Returns <code>null</code>
+            if no <code>http://</code> or <code>https://</code> link is found. Trailing punctuation (<code>. , ; ! ) ] " '</code>) is trimmed cleanly.
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span>csharp · FromSharedText</span>
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+            </div>
+            <pre><code>UrlAdItem item = UrlAdItem.FromSharedText("Kaos Polos Hitam https://vt.tokopedia.com/t/ZSxxxx/.");
+// item.Title == "Kaos Polos Hitam"
+// item.Url   == "https://vt.tokopedia.com/t/ZSxxxx/"
+
+if (item != null)
+{
+    UrlAdsSdk.UpdateSources(new[] { item });
+}</code></pre>
+          </div>
+        </section>
+
+        <!-- 7. Supported Platforms -->
+        <section id="platforms" tabindex="-1">
+          <h2>Supported Platforms &amp; Card Variants</h2>
+          <p>
+            <code>AffiliatePlatformInfo.Detect(url)</code> identifies platforms using strict dot-boundary host matching,
+            so lookalikes such as <code>evil-shopee.co.id</code> or <code>not-lynk.id</code> resolve to <code>AffiliatePlatform.Other</code>.
+            Pass <code>AffiliatePlatformInfo.AllDomains</code> to <code>AllowedDomains(...)</code> to allow every supported platform in one call.
+          </p>
+
+          <h3>Visual Palette Tokens (<code>AffiliateCardColors</code>)</h3>
+          <p>Rendered below using the exact hex values from <code>Runtime/UI/AffiliateCardColors.cs</code>.</p>
+          <div class="palette-grid">
+            <div class="palette-card">
+              <div class="palette-swatch" style="background:linear-gradient(135deg,#24100D,#5A1D12)">
+                <span>SHOPEE AFFILIATE</span>
+                <span>#EE4D2D</span>
+              </div>
+              <div class="palette-body">
+                <strong><code>Shopee</code></strong>
+                <div style="color:var(--text-muted);font-size:0.78rem">s.shopee.co.id, shopee.co.id, shp.ee, img.susercontent.com</div>
+                <span class="palette-cta" style="background:#EE4D2D;color:#fff">Beli di Shopee</span>
+              </div>
+            </div>
+            <div class="palette-card">
+              <div class="palette-swatch" style="background:linear-gradient(135deg,#111520,#3B1525)">
+                <span>TIKTOK AFFILIATE</span>
+                <span>#FE2C55</span>
+              </div>
+              <div class="palette-body">
+                <strong><code>TikTok</code> / <code>TikTokProduct</code> / <code>TikTokAccount</code></strong>
+                <div style="color:var(--text-muted);font-size:0.78rem">vt.tiktok.com, tiktok.com, shop-id.tokopedia.com, vt.tokopedia.com</div>
+                <span class="palette-cta" style="background:#FE2C55;color:#fff">Beli di TikTok Shop</span>
+              </div>
+            </div>
+            <div class="palette-card">
+              <div class="palette-swatch" style="background:linear-gradient(135deg,#07190F,#0F4527)">
+                <span>TOKOPEDIA</span>
+                <span>#02852F</span>
+              </div>
+              <div class="palette-body">
+                <strong><code>Tokopedia</code> / <code>TokopediaStore</code></strong>
+                <div style="color:var(--text-muted);font-size:0.78rem">tokopedia.com, tokopedia.link, images.tokopedia.net</div>
+                <span class="palette-cta" style="background:#02852F;color:#fff">Beli di Tokopedia</span>
+              </div>
+            </div>
+            <div class="palette-card">
+              <div class="palette-swatch" style="background:linear-gradient(135deg,#081C15,#124534)">
+                <span>GOOGLE PLAY</span>
+                <span>#01875F</span>
+              </div>
+              <div class="palette-body">
+                <strong><code>PlayStore</code></strong>
+                <div style="color:var(--text-muted);font-size:0.78rem">play.google.com, play-lh.googleusercontent.com</div>
+                <span class="palette-cta" style="background:#01875F;color:#fff">Install di Play Store</span>
+              </div>
+            </div>
+            <div class="palette-card">
+              <div class="palette-swatch" style="background:linear-gradient(135deg,#1C080C,#4A101B)">
+                <span>YOUTUBE</span>
+                <span>#FF0033</span>
+              </div>
+              <div class="palette-body">
+                <strong><code>YouTube</code></strong>
+                <div style="color:var(--text-muted);font-size:0.78rem">youtube.com, youtu.be, i.ytimg.com, yt3.googleusercontent.com</div>
+                <span class="palette-cta" style="background:#FF0033;color:#fff">Tonton di YouTube</span>
+              </div>
+            </div>
+            <div class="palette-card">
+              <div class="palette-swatch" style="background:linear-gradient(135deg,#1A0B1E,#4A153B)">
+                <span>INSTAGRAM</span>
+                <span>#E1306C</span>
+              </div>
+              <div class="palette-body">
+                <strong><code>Instagram</code></strong>
+                <div style="color:var(--text-muted);font-size:0.78rem">instagram.com, instagr.am, cdninstagram.com, fbcdn.net</div>
+                <span class="palette-cta" style="background:#E1306C;color:#fff">Ikuti di Instagram</span>
+              </div>
+            </div>
+            <div class="palette-card">
+              <div class="palette-swatch" style="background:linear-gradient(135deg,#090B0E,#1D222B)">
+                <span>X</span>
+                <span>#FFFFFF</span>
+              </div>
+              <div class="palette-body">
+                <strong><code>X</code></strong>
+                <div style="color:var(--text-muted);font-size:0.78rem">x.com, twitter.com, t.co, pbs.twimg.com</div>
+                <span class="palette-cta" style="background:#111827;color:#fff;border:1px solid #374151">Ikuti di X</span>
+              </div>
+            </div>
+            <div class="palette-card">
+              <div class="palette-swatch" style="background:linear-gradient(135deg,#071A15,#103F31)">
+                <span>LYNK.ID</span>
+                <span>#059669</span>
+              </div>
+              <div class="palette-body">
+                <strong><code>LynkId</code></strong>
+                <div style="color:var(--text-muted);font-size:0.78rem">lynk.id, cdn.lynk.id, assets.lynk.id, cdn.lynkid.my.id</div>
+                <span class="palette-cta" style="background:#059669;color:#fff">Buka di Lynk.id</span>
+              </div>
+            </div>
+          </div>
+
+          <h3>15 Native Card Variants (<code>AffiliateVariantRandomizer</code>)</h3>
+          <p>When rendered on Android with the native AAR, variants rotate without repeating the same layout twice in a row:</p>
+          <div class="card-grid">
+            <div class="card">
+              <h4><code>ShopeeCardVariant</code> (5)</h4>
+              <p><code>FullbleedScrim</code>, <code>FloatingGlassCard</code>, <code>SplitDockCompact</code>, <code>PlayableScratchReveal</code>, <code>PlayableGiftPicker</code></p>
+            </div>
+            <div class="card">
+              <h4><code>PlayStoreCardVariant</code> (5)</h4>
+              <p><code>AmbientCenterIcon</code>, <code>PlayStoreListing</code>, <code>EmeraldAccentCard</code>, <code>PlayableTapRhythm</code>, <code>PlayableTrySlider</code></p>
+            </div>
+            <div class="card">
+              <h4><code>SocialCardVariant</code> (5)</h4>
+              <p><code>SpotlightCreatorHero</code>, <code>FloatingCreatorCard</code>, <code>CreatorShowcaseSheet</code>, <code>PlayableLikeBurst</code>, <code>PlayableQuizPoll</code></p>
+            </div>
+          </div>
+
+          <h3>URL Helpers</h3>
+          <ul>
+            <li><code>AffiliatePlatformInfo.ExtractHandle(url)</code> — Returns <code>@handle</code> for social/creator links, or store slug without <code>@</code> for <code>TokopediaStore</code>.</li>
+            <li><code>AffiliatePlatformInfo.ExtractYouTubeVideoId(url)</code> — Extracts 11-char ID from <code>watch</code>, <code>shorts</code>, <code>embed</code>, <code>live</code>, and <code>youtu.be</code> URLs.</li>
+            <li><code>AffiliatePlatformInfo.ExtractTikTokVideoId(url)</code> — Extracts 8–24 digit ID from full <code>tiktok.com/@user/video/{id}</code> URLs (short links return <code>null</code>).</li>
+            <li><code>AffiliatePlatformInfo.IsYouTubeChannelUrl(url)</code> — Distinguishes channel/profile URLs from single videos.</li>
+            <li><code>platform.IsSocialOrCreator()</code> — True for <code>YouTube</code>, <code>TikTokAccount</code>, <code>Instagram</code>, <code>X</code>, <code>LynkId</code>, and <code>TokopediaStore</code>.</li>
+          </ul>
+        </section>
+
+        <!-- 8. CSV Import -->
+        <section id="csv-import" tabindex="-1">
+          <h2>Affiliate CSV Import (<code>AffiliateCsvParser</code>)</h2>
+          <p>
+            Zero-dependency RFC-4180 CSV parser converting Shopee Affiliate and TikTok Shop Affiliate exports into
+            <code>List&lt;UrlAdItem&gt;</code> configured with <code>AdContentType.AffiliateCard</code> and
+            <code>ClickBehavior.ExternalBrowser</code>. Handles UTF-8 BOM (<code>\uFEFF</code>), quoted fields, escaped quotes (<code>""</code>),
+            and CRLF/LF newlines.
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span>csharp · Parse from TextAsset or Stream</span>
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+            </div>
+            <pre><code>using System.Collections.Generic;
+using System.IO;
+using Frogobox.UrlAds.Api;
+using Frogobox.UrlAds.Model;
+using UnityEngine;
+
+// From Unity TextAsset
+List&lt;UrlAdItem&gt; fromAsset = AffiliateCsvParser.Parse(csvAsset.text, AffiliatePlatform.Shopee);
+
+// From any UTF-8 Stream (caller retains stream ownership)
+using (Stream stream = File.OpenRead(path))
+{
+    List&lt;UrlAdItem&gt; fromStream = AffiliateCsvParser.Parse(stream, AffiliatePlatform.Shopee);
+    UrlAdsSdk.UpdateSources(fromStream);
+}</code></pre>
+          </div>
+
+          <div tabindex="0" role="region" aria-labelledby="csv-headers-caption" class="table-wrapper">
+            <table>
+              <caption id="csv-headers-caption">Recognized CSV column header aliases (case-insensitive)</caption>
+              <thead>
+                <tr>
+                  <th>Field</th>
+                  <th>Accepted Header Aliases</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>Product ID</th>
+                  <td data-label="Aliases"><code>id produk</code>, <code>product id</code>, <code>item id</code>, <code>id</code></td>
+                </tr>
+                <tr>
+                  <th>Title</th>
+                  <td data-label="Aliases"><code>nama produk</code>, <code>product name</code>, <code>title</code>, <code>nama</code>, <code>name</code></td>
+                </tr>
+                <tr>
+                  <th>Price</th>
+                  <td data-label="Aliases"><code>harga</code>, <code>price</code></td>
+                </tr>
+                <tr>
+                  <th>Sold Count</th>
+                  <td data-label="Aliases"><code>penjualan</code>, <code>sold</code>, <code>sales</code>, <code>terjual</code></td>
+                </tr>
+                <tr>
+                  <th>Shop Name</th>
+                  <td data-label="Aliases"><code>nama toko</code>, <code>shop name</code>, <code>store name</code>, <code>store</code>, <code>shop</code>, <code>toko</code>, <code>seller</code></td>
+                </tr>
+                <tr>
+                  <th>Affiliate Link</th>
+                  <td data-label="Aliases"><code>link komisi ekstra</code>, <code>extra commission link</code>, <code>affiliate link</code>, <code>link affiliate</code>, <code>short link</code>, <code>shortlink</code>, <code>tracking link</code></td>
+                </tr>
+                <tr>
+                  <th>Product Link</th>
+                  <td data-label="Aliases"><code>link produk</code>, <code>product link</code>, <code>url</code>, <code>link</code></td>
+                </tr>
+                <tr>
+                  <th>Image URL</th>
+                  <td data-label="Aliases"><code>image url</code>, <code>gambar</code>, <code>foto</code>, <code>thumbnail</code>, <code>image</code>, <code>cover</code>, <code>avatar</code>, <code>avatar url</code>, <code>foto profil</code></td>
+                </tr>
+                <tr>
+                  <th>Gallery URLs</th>
+                  <td data-label="Aliases"><code>gallery urls</code>, <code>gallery</code>, <code>post images</code>, <code>posts</code>, <code>media urls</code>, <code>foto post</code> (delimited by <code>|</code> or <code>;</code>)</td>
+                </tr>
+                <tr>
+                  <th>Video URL</th>
+                  <td data-label="Aliases"><code>video url</code>, <code>video</code>, <code>url video</code>, <code>link video</code></td>
+                </tr>
+                <tr>
+                  <th>Platform Override</th>
+                  <td data-label="Aliases"><code>platform</code>, <code>marketplace</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout">
+            <strong>Privacy by Design: Commission Columns Stripped</strong>
+            Columns like <code>Komisi</code>, <code>Komisi hingga</code>, and <code>Commission</code> are intentionally ignored during parsing
+            and never stored in <code>AffiliateMetadata</code> or exposed to end users.
+          </div>
+        </section>
+
+        <!-- 9. Lifecycle & API Reference -->
+        <section id="lifecycle" tabindex="-1">
+          <h2>Lifecycle, Callbacks &amp; Frequency Capping</h2>
+
+          <h3>Static API: <code>UrlAdsSdk</code></h3>
+          <ul>
+            <li><code>Initialize(UrlAdsConfig config, bool useNativeAndroidBridge = true)</code></li>
+            <li><code>Initialize(Action&lt;UrlAdsConfig.Builder&gt; configure, bool useNativeAndroidBridge = true)</code></li>
+            <li><code>IsInitialized()</code> → <code>bool</code></li>
+            <li><code>UpdateSources(IEnumerable&lt;UrlAdItem&gt; items)</code> — Atomically replaces and re-sanitizes the pool at runtime (ideal after Remote Config fetch).</li>
+            <li><code>UpdateUrls(IEnumerable&lt;string&gt; urls)</code> — Shorthand wrapper around <code>UpdateSources</code>.</li>
+            <li><code>ResetSessionFrequencyCap()</code> — Clears session impression counter and cooldown timer.</li>
+            <li><code>GetActiveSourceCount()</code> → <code>int</code> — Number of valid sanitized sources in the pool.</li>
+            <li><code>GetSessionImpressionCount()</code> → <code>int</code></li>
+            <li><code>GetRemainingCooldownMillis()</code> → <code>long</code> (<code>0</code> when ready).</li>
+          </ul>
+
+          <h3>Interstitial Controller: <code>UrlInterstitialAd</code></h3>
+          <ul>
+            <li><code>IsReady</code> — Returns <code>true</code> when a prepared ad is loaded and ready to display.</li>
+            <li><code>Load(IUrlInterstitialLoadCallback callback = null)</code> — Concurrent calls join the in-flight load; every registered callback receives the same result.</li>
+            <li><code>Show(IUrlInterstitialShowCallback callback = null)</code> — Displays the prepared ad while enforcing single-session exclusivity (<code>AlreadyShowing</code>).</li>
+            <li><code>Destroy()</code> — Cancels pending callbacks, clears prepared state, and destroys the native Android instance if delegated.</li>
+          </ul>
+
+          <h3>Callback Interfaces</h3>
+          <ul>
+            <li><code>IUrlInterstitialLoadCallback</code>: <code>OnAdLoaded(UrlAdItem)</code>, <code>OnAdFailedToLoad(UrlAdError)</code></li>
+            <li><code>IUrlInterstitialShowCallback</code>: <code>OnAdShowed(UrlAdItem)</code>, <code>OnAdClicked(UrlAdItem, string targetUrl)</code>, <code>OnAdDismissed(UrlAdItem)</code>, <code>OnAdError(UrlAdItem, UrlAdError)</code></li>
+            <li><code>IUrlInterstitialListener</code>: Combines both interfaces above.</li>
+            <li><code>SimpleUrlInterstitialListener</code>: Abstract adapter allowing you to override only the methods you need.</li>
+          </ul>
+
+          <p>
+            Impressions are recorded once per presentation via <code>InterstitialSession.TryMarkImpressionDispatched()</code>.
+            Cooldown begins on dismissal (<code>RecordDismissal()</code>), and the close countdown (<code>CountdownController</code>)
+            tracks elapsed monotonic time cleanly across pause/resume cycles.
+          </p>
+        </section>
+
+        <!-- 10. Security & Privacy -->
+        <section id="security" tabindex="-1">
+          <h2>Security &amp; Privacy Hardening</h2>
+          <p>
+            Every URL passes through <code>UrlSanitizer</code> at source ingestion, on every HTTP redirect hop,
+            before OpenGraph fetches, before image downloads, and right before launching an external browser.
+          </p>
+          <ul>
+            <li><strong>Max URL length</strong>: <code>2048</code> characters.</li>
+            <li><strong>Scheme enforcement</strong>: <code>https://</code> only by default; rejects <code>javascript:</code>, <code>data:</code>, <code>file:</code>, <code>intent:</code>, and protocol-relative (<code>//</code>) URLs.</li>
+            <li><strong>Character &amp; authority checks</strong>: Rejects ASCII control characters (<code>0x00..0x1F</code>, <code>0x7F</code>), unencoded whitespace, and embedded userinfo credentials (<code>user:pass@host</code>).</li>
+            <li><strong>Strict dot-boundary matching</strong>: <code>example.com</code> matches <code>ads.example.com</code>, never <code>evil-example.com</code> or <code>notexample.com</code>.</li>
+            <li><strong>Blocked downloads</strong>: Blocks <code>application/vnd.android.package-archive</code> and extensions <code>.apk</code>, <code>.xapk</code>, <code>.apks</code>, <code>.aab</code>, <code>.dex</code>, <code>.jar</code>, <code>.zip</code>, <code>.exe</code>, <code>.msi</code>, <code>.dmg</code>, <code>.sh</code>, <code>.bat</code>.</li>
+            <li><strong>Redirect cap</strong>: <code>HttpPreflightProber</code> disables automatic redirects and manually validates up to <code>5</code> hops.</li>
+            <li><strong>OpenGraph opt-out</strong>: <code>OpenGraphMetadataFetcher</code> never fetches <code>youtube.com</code>, <code>youtu.be</code>, <code>youtube-nocookie.com</code>, <code>tokopedia.com</code>, <code>tokopedia.link</code>, or <code>tiktok.com</code> pages.</li>
+            <li><strong>Bounded image loader</strong>: <code>SafeImageLoader</code> rejects non-<code>image/*</code> Content-Types and payloads larger than <code>2 MB</code>.</li>
+            <li><strong>Log redaction</strong>: <code>UrlSanitizer.RedactForLogging(url)</code> strips query parameters and fragments before writing debug logs.</li>
+            <li><strong>HTML attribute escaping</strong>: <code>ImageHtmlWrapper</code> escapes <code>&amp;</code>, <code>"</code>, <code>'</code>, <code>&lt;</code>, and <code>&gt;</code>; <code>TikTokEmbedPlayer</code> validates video IDs and player URLs against policy.</li>
+          </ul>
+        </section>
+
+        <!-- 11. Error Codes -->
+        <section id="errors" tabindex="-1">
+          <h2>Error Codes (<code>UrlAdErrorCode</code>)</h2>
+          <div tabindex="0" role="region" aria-labelledby="errors-table-caption" class="table-wrapper">
+            <table>
+              <caption id="errors-table-caption">All UrlAdErrorCode values returned inside UrlAdError</caption>
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>When It Occurs</th>
+                  <th>Recommended Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th><code>NotInitialized</code></th>
+                  <td data-label="When"><code>Load()</code> or <code>Show()</code> called before <code>UrlAdsSdk.Initialize()</code></td>
+                  <td data-label="Action">Initialize SDK at app startup before requesting ads</td>
+                </tr>
+                <tr>
+                  <th><code>EmptyOrInvalidSources</code></th>
+                  <td data-label="When">Zero valid URLs remain after <code>UrlSanitizer</code> filtering</td>
+                  <td data-label="Action">Verify HTTPS URLs and <code>AllowedDomains</code> / <code>BlockedDomains</code></td>
+                </tr>
+                <tr>
+                  <th><code>NetworkUnavailable</code></th>
+                  <td data-label="When">DNS host resolution failed or device is offline</td>
+                  <td data-label="Action">Skip ad non-blockingly and retry on next natural break</td>
+                </tr>
+                <tr>
+                  <th><code>LoadTimeout</code></th>
+                  <td data-label="When">Preflight probe exceeded <code>LoadTimeoutMillis</code></td>
+                  <td data-label="Action">Check server latency or raise timeout (up to <code>30000ms</code>)</td>
+                </tr>
+                <tr>
+                  <th><code>WebRenderError</code></th>
+                  <td data-label="When">HTTP error, redirect limit exceeded, blocked download, or image decode failure</td>
+                  <td data-label="Action">Inspect <code>error.Message</code> and verify target URL</td>
+                </tr>
+                <tr>
+                  <th><code>AllFallbacksFailed</code></th>
+                  <td data-label="When">All candidate attempts (<code>1 + MaxFallbackAttempts</code>) failed</td>
+                  <td data-label="Action">Proceed with game flow; check source pool health</td>
+                </tr>
+                <tr>
+                  <th><code>FrequencyCapped</code></th>
+                  <td data-label="When">Cooldown still active or session impression limit reached</td>
+                  <td data-label="Action">Check <code>GetRemainingCooldownMillis()</code> or session count</td>
+                </tr>
+                <tr>
+                  <th><code>AdNotReady</code></th>
+                  <td data-label="When"><code>Show()</code> called before load completed or after <code>Destroy()</code></td>
+                  <td data-label="Action">Check <code>_ad.IsReady</code> before calling <code>Show()</code></td>
+                </tr>
+                <tr>
+                  <th><code>InvalidActivityState</code></th>
+                  <td data-label="When">Android Activity is null, finishing, or destroyed</td>
+                  <td data-label="Action">Only call <code>Show()</code> while app is in foreground</td>
+                </tr>
+                <tr>
+                  <th><code>AlreadyShowing</code></th>
+                  <td data-label="When">Another interstitial is already displayed</td>
+                  <td data-label="Action">Wait for <code>OnAdDismissed</code> before showing the next ad</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 12. Samples & Unit Tests -->
+        <section id="samples-tests" tabindex="-1">
+          <h2>Samples &amp; Unit Tests</h2>
+
+          <h3>Playground Sample (<code>Samples~/Playground</code>)</h3>
+          <p>Import via <strong>Window → Package Manager → Frogo URL Ads → Samples → Import</strong>.</p>
+          <ul>
+            <li><code>UrlAdsPlaygroundSample.cs</code> — Demonstrates SDK init, Tokopedia/TikTok URLs, optional CSV <code>TextAsset</code> loading, <code>LoadSharedTextPreset(string)</code>, and a full <code>SimpleUrlInterstitialListener</code>.</li>
+            <li><code>shopee_affiliate_sample.csv</code> — Sample Shopee Affiliate CSV export ready to drop into the Inspector's <code>AffiliateCsvAsset</code> slot.</li>
+          </ul>
+
+          <h3>EditMode Unit Tests (<code>Tests/Runtime/CorePortTests.cs</code>)</h3>
+          <p>Run in Unity via <strong>Window → General → Test Runner → EditMode → Run All</strong>. Test coverage includes:</p>
+          <ul>
+            <li><code>UrlSanitizer_EnforcesHttpsSchemesDomainsAndDownloads</code></li>
+            <li><code>AffiliatePlatform_DetectsAllPlatformsHandlesAndVideoIds</code></li>
+            <li><code>AffiliateCsvParser_ParsesRfc4180AndStripsCommissionColumns</code></li>
+            <li><code>UrlAdsConfigAndItem_ClampBoundsAndParseSharedText</code></li>
+            <li><code>RotationEngineAndVariantRandomizer_AvoidImmediateRepeats</code></li>
+            <li><code>FrequencyCapCountdownAndSessionRegistry_WorkDeterministically</code></li>
+            <li><code>OpenGraphFetcherAndTikTokHelpers_RespectProhibitedDomains</code></li>
+            <li><code>FallbackCoordinatorAndAdLifecycle_HandleFallbackAndJoin</code></li>
+          </ul>
+        </section>
+
+        <!-- 13. Module Mapping -->
+        <section id="module-mapping" tabindex="-1">
+          <h2>Module Mapping (<code>frogo-url-ads-android</code> → Unity)</h2>
+          <div tabindex="0" role="region" aria-labelledby="mapping-table-caption" class="table-wrapper">
+            <table>
+              <caption id="mapping-table-caption">Parity mapping between Android SDK packages and Unity folders</caption>
+              <thead>
+                <tr>
+                  <th>Android (<code>com.frogobox.urlads</code>)</th>
+                  <th>Unity (<code>Frogobox.UrlAds</code>)</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th><code>model.*</code></th>
+                  <td data-label="Unity"><code>Runtime/Model/*.cs</code></td>
+                  <td data-label="Notes">12 <code>AffiliatePlatform</code>s, <code>AllDomains</code>, <code>FromSharedText</code>, clamping</td>
+                </tr>
+                <tr>
+                  <th><code>internal.security.UrlSanitizer</code></th>
+                  <td data-label="Unity"><code>Runtime/Security/UrlSanitizer.cs</code></td>
+                  <td data-label="Notes">HTTPS-only default, scheme/download blocking, dot-boundary match</td>
+                </tr>
+                <tr>
+                  <th><code>internal.engine.*</code></th>
+                  <td data-label="Unity"><code>Runtime/Engine/*.cs</code></td>
+                  <td data-label="Notes">Rotation, frequency cap, DNS resolver, HTTP preflight, OpenGraph, fallback, countdown, variants</td>
+                </tr>
+                <tr>
+                  <th><code>internal.lifecycle.*</code></th>
+                  <td data-label="Unity"><code>Runtime/Internal/*.cs</code></td>
+                  <td data-label="Notes"><code>MainThreadDispatcher</code>, <code>InterstitialSessionRegistry</code>, <code>UrlAdsRuntime</code></td>
+                </tr>
+                <tr>
+                  <th><code>internal.ui.ImageHtmlWrapper</code> / <code>TikTokEmbedPlayer</code></th>
+                  <td data-label="Unity"><code>Runtime/Internal/*.cs</code></td>
+                  <td data-label="Notes">HTML image wrapper &amp; official TikTok Embed Player HTML builders</td>
+                </tr>
+                <tr>
+                  <th><code>api.*</code></th>
+                  <td data-label="Unity"><code>Runtime/Api/*.cs</code></td>
+                  <td data-label="Notes"><code>UrlAdsSdk</code>, <code>UrlInterstitialAd</code>, <code>AffiliateCsvParser</code>, callbacks</td>
+                </tr>
+                <tr>
+                  <th><code>internal.ui.UrlInterstitialActivity</code> / <code>AffiliateCardView</code></th>
+                  <td data-label="Unity"><code>Runtime/Bridge/</code> + <code>Runtime/UI/</code></td>
+                  <td data-label="Notes">Native Android JNI bridge + pure-Unity uGUI overlay fallback</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 14. FAQ -->
+        <section id="faq" tabindex="-1">
+          <h2>Troubleshooting &amp; FAQ</h2>
+
+          <details>
+            <summary>Why are my ad sources filtered out (<code>EmptyOrInvalidSources</code>)?</summary>
+            <div class="details-body">
+              <p>Check that every URL uses <code>https://</code> (or enable <code>AllowHttp(true)</code> for local dev only), contains no whitespace or credentials, and matches your <code>AllowedDomains</code> list without matching <code>BlockedDomains</code>. Inspect <code>UrlAdsSdk.GetActiveSourceCount()</code> right after initialization.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Why didn't the native Android cards show in the Unity Editor?</summary>
+            <div class="details-body">
+              <p><code>AndroidUrlAdsBridge</code> is compiled under <code>#if UNITY_ANDROID &amp;&amp; !UNITY_EDITOR</code>. In the Unity Editor (and non-Android platforms), the SDK always uses <code>UnityFallbackInterstitialBridge</code> and <code>UrlInterstitialOverlayView</code>.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>JitPack cannot resolve <code>com.github.amirisback:frogo-url-ads-android:1.0.0</code></summary>
+            <div class="details-body">
+              <p>Verify that the upstream repository has a published <code>1.0.0</code> release/tag on GitHub for JitPack to build. Otherwise, build the <code>.aar</code> locally from <code>frogo-url-ads-android</code> and place it in <code>Assets/Plugins/Android/</code>.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Why are TikTok, Tokopedia, and YouTube pages not fetched for OpenGraph images?</summary>
+            <div class="details-body">
+              <p><code>OpenGraphMetadataFetcher</code> explicitly blocks automated requests to those domains to respect their terms of service. Supply explicit <code>ImageUrl</code> / <code>GalleryUrls</code> / <code>VideoUrl</code> fields in <code>AffiliateMetadata</code> instead.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Is it safe to call <code>Load()</code> multiple times rapidly?</summary>
+            <div class="details-body">
+              <p>Yes. Any <code>Load()</code> call made while a load is already running joins the existing request, and every callback receives the same outcome on the Unity Main Thread.</p>
+            </div>
+          </details>
+        </section>
+
+        <footer class="site-footer">
+          <div>Frogo URL Ads for Unity (<code>com.frogobox.urlads</code>) · Apache License 2.0</div>
+          <div class="footer-links">
+            <a href="https://github.com/amirisback/frogo-url-ads-unity" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://github.com/amirisback/frogo-url-ads-unity/blob/master/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a>
+            <a href="https://github.com/amirisback/frogo-url-ads-unity/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">License</a>
+            <a href="https://github.com/amirisback/frogo-url-ads-android" target="_blank" rel="noopener noreferrer">Android SDK</a>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>
