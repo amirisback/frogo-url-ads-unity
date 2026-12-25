@@ -1,0 +1,5 @@
+# Keep rules for com.frogobox.urlads when R8/ProGuard minification is enabled in Unity Android builds.
+-keep class com.frogobox.urlads.api.** { *; }
+-keep class com.frogobox.urlads.model.** { *; }
+-keep class com.frogobox.urlads.internal.ui.UrlInterstitialActivity { *; }
+-keepattributes Signature, *Annotation*

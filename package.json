@@ -1,0 +1,36 @@
+{
+  "name": "com.frogobox.urlads",
+  "version": "1.0.0",
+  "displayName": "Frogo URL Ads",
+  "description": "Zero-tracking, security-hardened URL-based Interstitial Ads SDK for Unity, ported from frogo-url-ads-android. Supports hardened WebView (via Android AAR bridge), direct images, 15 native affiliate card variants, TikTok official Embed Player, RFC-4180 CSV import, OpenGraph metadata fetching, frequency capping, and automatic fallback.",
+  "unity": "2021.3",
+  "unityRelease": "0f1",
+  "author": {
+    "name": "Muhammad Faisal Amir (Frogobox)",
+    "email": "faisalamircs@gmail.com",
+    "url": "https://github.com/amirisback/frogo-url-ads-unity"
+  },
+  "keywords": [
+    "ads",
+    "interstitial",
+    "url-ads",
+    "affiliate",
+    "shopee",
+    "tiktok",
+    "tokopedia",
+    "android",
+    "unity",
+    "privacy"
+  ],
+  "license": "Apache-2.0",
+  "licensesUrl": "https://github.com/amirisback/frogo-url-ads-unity/blob/master/LICENSE",
+  "documentationUrl": "https://amirisback.github.io/frogo-url-ads-android/",
+  "changelogUrl": "https://github.com/amirisback/frogo-url-ads-unity/blob/master/CHANGELOG.md",
+  "samples": [
+    {
+      "displayName": "URL Ads Playground",
+      "description": "Sample MonoBehaviour showcasing all 9 QA presets (Shopee CSV, Play Store, Social & Creator, Affiliate Mix, Tokopedia & TikTok, Web Valid, Hybrid Image, Fallback 404, Security Mix).",
+      "path": "Samples~/Playground"
+    }
+  ]
+}

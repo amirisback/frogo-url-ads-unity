@@ -1,36 +1,47 @@
-*.iml
-/.gradle
-.gradle
-.idea
-/local.properties
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-.DS_Store
-build
-/build
-/captures
-.externalNativeBuild
+# Unity generated folders
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
 
-built application files
+# Visual Studio / Rider / IDE
+.vs/
+.idea/
+.gradle/
+.vscode/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Builds & archives
 *.apk
-*.ap_
 *.aab
+*.unitypackage
+*.app
+*.dll
+*.exe
 
-files for the dex VM
-*.dex
-
-Java class files
-*.class
-
-generated files
+# OS / Misc
+.DS_Store
+Thumbs.db
+local.properties
+*.iml
 bin/
 gen/
 .externalNativeBuild/
-
-Local configuration file (sdk path, etc)
-local.properties
-app/version.properties
-
-# SonarQube
 .sonar/

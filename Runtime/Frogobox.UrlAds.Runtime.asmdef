@@ -1,0 +1,14 @@
+{
+    "name": "Frogobox.UrlAds.Runtime",
+    "rootNamespace": "Frogobox.UrlAds",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
